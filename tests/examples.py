@@ -1,6 +1,6 @@
 """Repeats the production examples with ermesv2 and compares files and solutions.
 
-python tests/examples.py --gid "E:/GiD/GiD 18.0" --examples <ERMES-20.0.4>/Examples --out <folder>
+python tests/examples.py --gid "E:/GiD/GiD 18.0" --ermes <folder with Examples and ERMES_20.0.6> --out <folder>
 The examples are copied to the output folder: the originals are not modified.
 """
 import argparse
@@ -12,7 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from compare import compare
-from logic import run
+from logic import make_portable, run
 from solver import SOLVER
 
 
@@ -33,11 +33,13 @@ def example(args, name):
     out = args.out.resolve() / name
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
-    shutil.copytree(args.examples / f"{name}.gid", out / f"{name}.gid")
-    log = run(args.gid, "examples.tcl", out, EXAMPLE=name)
+    shutil.copytree(args.ermes / "Examples" / f"{name}.gid", out / f"{name}.gid")
+    log = run(args.gid, "examples.tcl", out, EXAMPLE=name,
+              ERMES_CLASSIC=(args.ermes.resolve() / "ERMES_20.0.6/ERMES.gid").as_posix())
     lines = [f"##### {name}", log.strip()]
     if "written new" not in log:
         return False, lines
+    make_portable(out / "model" / f"{name}.gid")
     differences = compare(out / f"{name}-classic", out / f"{name}-new")
     lines += [f"{'FAIL' if differences else 'OK  '} files", *differences]
     if args.solve:
@@ -49,11 +51,11 @@ def example(args, name):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--gid", type=Path, required=True)
-    parser.add_argument("--examples", type=Path, required=True)
+    parser.add_argument("--ermes", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--solve", action="store_true")
     args = parser.parse_args()
-    names = ["Microwave_Filter", "Eddy_Currents", "SAM-Head"]
+    names = ["Inductive_Filter", "Eddy_Currents", "Scattering"]
     with ThreadPoolExecutor(3) as pool:
         found = list(pool.map(lambda name: example(args, name), names))
     for _, lines in found:

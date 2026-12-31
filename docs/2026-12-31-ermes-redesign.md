@@ -70,6 +70,19 @@ Only what applies to the chosen mode is shown.
 - Intended difference with the classic problemtype: the animation always writes 32 steps. The
   classic one rounds the time and sometimes writes 33.
 
+## ERMES 20.0.6
+
+The solver and the data were updated from 20.0.4 to 20.0.6:
+
+- New options: `Direct` solver, charge of the current sources (only with potentials), power
+  balance, absorption of the Gaussian beam matched to its direction, and the mode that only
+  writes the B vector.
+- The mode that reuses the saved solution is now `Read_X` in the input file. The solver itself
+  does what each mode needs, so the file always ends with `Build`.
+- The version of the data tree is 3.1: GiD adds the new fields to the models saved with 3.0.
+  Their Gaussian beams change to the matched absorption; `Normal incidence` is the old one.
+- Default threads and report interval are those of the classic problemtype: 12 and 500.
+
 ## Out of scope
 
 Converter for classic projects, changes in the solver, translation of the manual.

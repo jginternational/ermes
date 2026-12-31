@@ -1,7 +1,7 @@
 """Creates the models of the examples folder, solves them and checks the known solutions.
 
 python tools/build_examples.py --gid "E:/GiD/GiD 18.0" --work <empty folder> [names]
-ermesv2 must be in the problemtypes folder of that GiD, so the models find it in any computer.
+The saved models look for ermesv2 in the problemtypes folder of GiD.
 Only the examples that are right are copied to the examples folder.
 """
 import argparse
@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tests"))
-from logic import run  # noqa: E402
+from logic import make_portable, run  # noqa: E402
 from solver import SOLVER, check  # noqa: E402
 
 LIGHT = 299792458.0
@@ -74,6 +74,7 @@ def main():
             subprocess.run([str(SOLVER), name], cwd=folder, stdout=output, timeout=1200)
         if CHECKS[name]((folder / f"{name}.info").read_text()):
             target = ROOT / "examples" / folder.name
+            make_portable(folder)
             shutil.rmtree(target, ignore_errors=True)
             shutil.copytree(folder, target, ignore=shutil.ignore_patterns("*.lck", "Vector_Xo.bin"))
         else:

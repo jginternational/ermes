@@ -22,7 +22,7 @@ proc Write { kind } {
 proc Assign { condition over ids args } {
     set title [dict get {
         material_region Material PEC "Metal wall" Port_TE10 Port Current_density Coil Voltage_Full_wave Voltage
-        Plane_wave "Plane wave" Volume_integral Integral
+        Plane_wave "Plane wave" PMC Symmetry
     } $condition]
     set group [Ermes::Wizard::NewGroup $title $over $ids]
     GiD_EntitiesGroups assign $group -also_its_mesh ${over}s $ids
@@ -41,6 +41,8 @@ if { [catch {
     set name $env(EXAMPLE)
     GiD_Process Mescape Files Read $out/$name.gid escape
     set size [GiD_Info Project LastElementSize]
+    # the classic problemtype does not need to be installed in this GiD
+    GiD_Process Mescape Data Defaults TransfProblem [file rootname $env(ERMES_CLASSIC)] escape
     # classic data that is needed after changing the problemtype
     set surfaces [dict create]
     foreach condition [GiD_Info conditions over_surface] {
@@ -55,9 +57,9 @@ if { [catch {
     proc WarnWin { text args } { Log "WARNING $text" }
     set metal "Perfect_Electric_Conductor_(PEC)"
     switch $name {
-        Microwave_Filter {
+        Inductive_Filter {
             Ermes::Wizard::ApplyCase waveguide
-            T Frequency 9 Element_type RME_1st B No J No Poynting_vector Yes E_t Yes H_t Yes
+            T Frequency 9 Element_type RME_2nd B No J No Poynting_vector Yes Power_balance Yes E_t Yes H_t Yes
             Material 1 Vacuum
             Assign PEC surface [dict get $surfaces $metal]
             # the automatic geometry starts at the opposite corner, that is equivalent
@@ -68,32 +70,31 @@ if { [catch {
         }
         Eddy_Currents {
             Ermes::Wizard::ApplyCase eddy
-            T H No Lorentz_force No B_t Yes J_t Yes
+            T E No H No Lorentz_force No B_t Yes J_t Yes
             set plate [lindex [Ermes::Tree::MaterialNodes] [lsearch [split [Ermes::Tree::MaterialNames] ,] Dielectric]]
-            foreach {field value} {Electric_conductivity_real 1e6 Electric_permittivity_real 1.0} {
+            foreach {field value} {Electric_conductivity_real 1e6 Electric_permittivity_real 1.1} {
                 Ermes::Tree::SetNode [$plate selectNodes [format_xpath {./value[@n=%s]} $field]] $value
             }
             Material 2 Dielectric
             Material 3 Vacuum
             Material 4 Vacuum
             Assign PEC surface [dict get $surfaces $metal]
-            Assign Current_density volume 3 J_type axisymmetric Ja 1e6 J_origin 0,0,0 J_axis 0,0,1
+            Assign Current_density volume 3 J_type axisymmetric Ja 1e3 J_origin 0,0,0 J_axis 0,0,1
         }
-        SAM-Head {
+        Scattering {
             Ermes::Wizard::ApplyCase eddy
-            T B No J No Poynting_vector Yes Lorentz_force No E_t Yes H_t Yes Tolerance 1e-4
+            T B No J No Poynting_vector Yes Lorentz_force No E_t Yes H_t Yes
             Ermes::Tree::Set Frequency 1 GHz
-            Ermes::Tree::Set Tolerance 1e-4
-            set head [lindex [Ermes::Tree::MaterialNodes] [lsearch [split [Ermes::Tree::MaterialNames] ,] Dielectric]]
-            foreach {field value} {Electric_conductivity_real 0.1 Electric_permittivity_real 2.0} {
-                Ermes::Tree::SetNode [$head selectNodes [format_xpath {./value[@n=%s]} $field]] $value
+            set sphere [lindex [Ermes::Tree::MaterialNodes] [lsearch [split [Ermes::Tree::MaterialNames] ,] Dielectric]]
+            foreach {field value} {Electric_conductivity_real 0.01 Electric_permittivity_real 2.0} {
+                Ermes::Tree::SetNode [$sphere selectNodes [format_xpath {./value[@n=%s]} $field]] $value
             }
-            Material 1 Dielectric
-            Material 2 Vacuum
+            Material 1 Vacuum
+            Material 2 Dielectric
+            Assign PMC surface [dict get $surfaces "Perfect_Magnetic_Conductor_(PMC)"]
             Assign Voltage_Full_wave surface [dict get $surfaces Surface_Voltage_Full_wave]
             Assign Plane_wave surface [dict get $surfaces Robin_condition_Full_wave] \
                 Polarization 0,1,0 Wave_vector 0,0,-1
-            Assign Volume_integral volume 1 Volume_ID 1
         }
     }
     Write new

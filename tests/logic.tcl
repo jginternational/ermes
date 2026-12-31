@@ -87,6 +87,10 @@ if { [catch {
     With Max_iterations 0 "Maximum iterations"
     Ermes::Tree::Set Initial_frequency 5
     With Frequency_mode sweep "Frequency sweep"
+    Ermes::Tree::Set Initial_frequency 1
+    Ermes::Tree::Set Frequency_mode sweep
+    With Solving_mode Read_X "only works with one frequency"
+    Ermes::Tree::Set Frequency_mode single
     With Frequency_mode complex "ports, waves and open"
     With Problem_mode Cold_plasma "Assign the volumes with plasma"
     set node [$port2 selectNodes {./value[@n='Port_ID']}]

@@ -14,4 +14,4 @@ del "%2\%1.flavia.res"
 del "%2\%1.post.res"
 del "%2\%1.post.msh"
 
-"%3\exec\win\ERMES_20.0.4.exe" "%1" > "%2\%1.info"
+"%3\exec\win\ERMES_20.0.6.exe" "%1" > "%2\%1.info"

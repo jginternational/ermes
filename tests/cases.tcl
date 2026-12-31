@@ -165,7 +165,8 @@ set new_materials {
 # Ports: the geometry is computed by ermesv2 and typed in the classic one
 Run ports {
     eval $classic_materials
-    G Length_units cm Symmetry 3D Frequency 9.5e9 Poynting_vector 1 Joule_heating 1 Lorentz_force 1 E(t) 1 B(t) 1
+    G Length_units cm Symmetry 3D Frequency 9.5e9 Poynting_vector 1 Joule_heating 1 Lorentz_force 1 E(t) 1 B(t) 1 \
+        Power_balance 1 Solver Direct_solver
     M RWPort_1 Mod_RW_Ein 1.5 Phas_RW_Ein 0.5 Height_Z 1 Width_Y 2
     M RWPort_2 RW_00_X 5 Height_X 5 Height_Z 1 Width_X 5 Width_Y 2
     M CoaxialPort_1 CC_Port_ID 3 Phas_CC_Ein 0.25 CC_00_X 10 CC_00_Y 1 Inner_D 0.8 Exter_D 2 Epr_coax 2.1 Mu_coax 1.1
@@ -179,7 +180,8 @@ Run ports {
     C Field_volume_integral volumes $v2 Volume_5
 } {
     eval $new_materials
-    T Length_units cm Frequency {9.5 GHz} Poynting_vector Yes Joule_heating Yes Lorentz_force Yes E_t Yes B_t Yes
+    T Length_units cm Frequency {9.5 GHz} Poynting_vector Yes Joule_heating Yes Lorentz_force Yes E_t Yes B_t Yes \
+        Power_balance Yes Solver Direct_solver
     A Port_TE10 S$in Port_ID 1 Mod_Ein 1.5 Phas_Ein {0.5 rad}
     A Port_TE10 S$out2 Port_ID 2 Mod_Ein 0
     A Port_TEM S$ring Port_ID 3 Port_use excite Phas_Ein {0.25 rad} Epr_coax 2.1 Mu_coax 1.1
@@ -191,7 +193,7 @@ Run ports {
 # Waves, currents and other conditions, with regularized elements and potentials
 Run waves {
     eval $classic_materials
-    G Length_units mm _Element_type RME_2nd Potentials On Symmetry ZZ Frequency 3e8 PBC_symmetry Cyclic \
+    G Length_units mm _Element_type RME_2nd Potentials On Imp_J_charge On Symmetry ZZ Frequency 3e8 PBC_symmetry Cyclic \
         PBC_FB_pha_dif 0.1 PBC_RL_pha_dif 0.2 Geo_error_tol 1e-10 Results_mode GP_4 Output_format Ascii \
         Normals_type Geometric_average AV_continuity Off RME_stabilize Off Initial_guess Read_file \
         Results_in_file Every_step Import_Robin_flux On Import_J_currents On Import_ele_matrix On _Export_fields On \
@@ -204,7 +206,7 @@ Run waves {
         [dict values [lrange [GiD_Info Materials Robin_coefficients_Plane_waves] 1 end]]
     M Wave_2 Module_E_field 5 Phase_E_field 0.6 Polarization_X 0 \
         Polarization_Y 1 Wave_vector_X 1 Wave_vector_Z 0
-    M Robin_coefficients_Gauss_beam GB_module_E_par 3 GB_phase_E_par 0.1 GB_module_E_per 4 GB_phase_E_per 0.2 \
+    M Robin_coefficients_Gauss_beam GB_port_match Standard GB_module_E_par 3 GB_phase_E_par 0.1 GB_module_E_per 4 GB_phase_E_per 0.2 \
         GB_radius_par 5 GB_radius_per 6 GB_00_X 1 GB_00_Y 2 GB_00_Z 3 GB_polarization_X 1 GB_wave_vector_Z -1
     M Robin_coefficients_Quasiestatic Robin_coeff_real 7 Robin_coeff_img 8 Module_Flux 9 Phase_Flux 0.7
     M J_cartesian Jx 1 Phx 0.1 Jy 2 Phy 0.2 Jz 3 Phz 0.3
@@ -235,7 +237,7 @@ Run waves {
     C Surface_Singularity surfaces 1 1
 } {
     eval $new_materials
-    T Length_units mm Element_type RME_2nd Potentials On Symmetry ZZ Frequency {300 MHz} PBC_symmetry Cyclic \
+    T Length_units mm Element_type RME_2nd Potentials On Imp_J_charge On Symmetry ZZ Frequency {300 MHz} PBC_symmetry Cyclic \
         PBC_FB_pha_dif {0.1 rad} PBC_RL_pha_dif {0.2 rad} Geo_error_tol 1e-10 Results_mode GP_4 Output_format Ascii \
         Normals_type Geometric_average AV_continuity Off RME_stabilize Off Initial_guess Read_file \
         Results_in_file Every_step Import_Robin_flux On Import_J_currents On Import_ele_matrix On Export_fields Yes \
@@ -247,7 +249,7 @@ Run waves {
     foreach {field value} {Enabled Yes Module_E_field 5 Phase_E_field {0.6 rad} Polarization 0,1,0 Wave_vector 1,0,0} {
         Ermes::Tree::SetNode [[Ermes::Tree::Root] selectNodes "//blockdata\[@n='extra_wave'\]/value\[@n='$field'\]"] {*}$value
     }
-    A Gaussian_beam S$out2 GB_module_E_par 3 GB_phase_E_par {0.1 rad} GB_module_E_per 4 GB_phase_E_per {0.2 rad} \
+    A Gaussian_beam S$out2 GB_port_match Standard GB_module_E_par 3 GB_phase_E_par {0.1 rad} GB_module_E_per 4 GB_phase_E_per {0.2 rad} \
         GB_radius_par 5 GB_radius_per 6 GB_origin 1,2,3 GB_polarization 1,0,0 GB_wave_vector 0,0,-1
     A Flux_quasistatic S$ring Robin_coeff_real 7 Robin_coeff_img 8 Module_Flux 9 Phase_Flux {0.7 rad}
     set cartesian {Jx 1 Phx {0.1 rad} Jy 2 Phy {0.2 rad} Jz 3 Phz {0.3 rad}}
@@ -307,7 +309,7 @@ Run plasma {
     GiD_AssignData material Vacuum volumes "$v1 $v3"
     GiD_AssignData material Cold_plasma volumes $v2
     G Problem_mode Cold_plasma Length_units dm _Element_type LL2P_3sb Frequency 5e9 E_perpendicular 1 E_parallel 1 \
-        Permittivity_tensor 1 E_perpendicular_(t) 1 E_parallel_(t) 1 LL2P_smooth On LL2P_stabilize On Solving_mode Read
+        Permittivity_tensor 1 E_perpendicular_(t) 1 E_parallel_(t) 1 LL2P_smooth On LL2P_stabilize On Solving_mode Read_X
     M Cold_plasma Geometry_extrapolation Curved Poloidal_ne_curvature 1.5 Poloidal_Be_curvature 2.5 L1_00_X 1 \
         L1_00_Y 2 L1_00_Z 3 TK_00_X 4 TK_00_Y 5 TK_00_Z 6 TK_axis_Z 1 ne_file_path ne.dat Be_file_path Be.dat \
         H1_1+_/_ne 0.1 H2_1+_/_ne 0.2 H3_1+_/_ne 0.3 He3_1+_/_ne 0.4 He3_2+_/_ne 0.5 He4_1+_/_ne 0.6 \
@@ -327,7 +329,7 @@ Run plasma {
     A material_region V$v3 material Vacuum
     A plasma_region V$v2
     T Problem_mode Cold_plasma Length_units dm Element_type LL2P_3sb Frequency {5 GHz} E_perpendicular Yes E_parallel Yes \
-        Permittivity_tensor Yes E_perpendicular_t Yes E_parallel_t Yes LL2P_smooth On LL2P_stabilize On Solving_mode Read \
+        Permittivity_tensor Yes E_perpendicular_t Yes E_parallel_t Yes LL2P_smooth On LL2P_stabilize On Solving_mode Read_X \
         Geometry_extrapolation Curved Poloidal_ne_curvature 1.5 Poloidal_Be_curvature 2.5 L1_origin 1,2,3 \
         TK_origin 4,5,6 TK_axis 0,0,1 ne_file_path ne.dat Be_file_path Be.dat \
         H1_1 0.1 H2_1 0.2 H3_1 0.3 He3_1 0.4 He3_2 0.5 He4_1 0.6 He4_2 0.7 Be9_1 0.8 Be9_2 0.9 Be9_3 1.0 Be9_4 1.1 \
@@ -345,11 +347,24 @@ Run plasma {
 Run sweep {
     eval $classic_materials
     G Symmetry 3D Frequency 1e9 _Element_type EDG_2nd Sweep_frequency_mode 1 Initial_frequency 1e9 Final_frequency 2e9 Step_frequency 0.5e9 \
+        Solving_mode Build_B Power_balance 1 \
         Contact_detect Ignore Solver External_solver Solver_executable python Solver_parameters {./my solver.py -x}
 } {
     eval $new_materials
     T Element_type EDG_2nd Frequency_mode sweep Initial_frequency 1 Final_frequency 2 Step_frequency {500 MHz} \
+        Solving_mode Build_B Power_balance Yes \
         Contact_detect Ignore Solver External_solver Solver_executable python Solver_parameters {{./my solver.py -x}}
+}
+
+# Gaussian beam with the default absorption
+Run beam {
+    eval $classic_materials
+    G Symmetry 3D Frequency 1e9
+    M Robin_coefficients_Gauss_beam GB_module_E_par 3 GB_radius_par 5 GB_radius_per 6 GB_polarization_Y 1 GB_wave_vector_X 1
+    C Robin_condition_Full_wave surfaces $in Robin_coefficients_Gauss_beam
+} {
+    eval $new_materials
+    A Gaussian_beam S$in GB_module_E_par 3 GB_radius_par 5 GB_radius_per 6 GB_polarization 0,1,0 GB_wave_vector 1,0,0
 }
 
 Run complex {

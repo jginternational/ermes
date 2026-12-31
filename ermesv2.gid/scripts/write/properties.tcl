@@ -109,10 +109,11 @@ proc ::Ermes::Write::PlaneWaveProperty { gNode } {
 }
 
 proc ::Ermes::Write::GaussianBeamProperty { gNode } {
+    set kind [dict get {Standard 3 Matched 4} [Ermes::Tree::GetIn $gNode GB_port_match]]
     return [AddVectors "Gaussian beam" \
         [In $gNode GB_module_E_per GB_phase_E_per] \
         [Scale [In $gNode GB_radius_par GB_radius_per]] \
-        [concat [PointIn $gNode GB_origin] [In $gNode GB_module_E_par GB_phase_E_par] 3] \
+        [concat [PointIn $gNode GB_origin] [In $gNode GB_module_E_par GB_phase_E_par] $kind] \
         [concat [VectorIn $gNode GB_polarization] [VectorIn $gNode GB_wave_vector]]]
 }
 

@@ -116,6 +116,9 @@ proc ::Ermes::Validate::CheckFrequency {} {
             if { $from <= 0 || $to < $from || $step <= 0 } {
                 Error [= "Frequency sweep: 'From' and 'Step' must be positive, and 'To' not lower than 'From'."]
             }
+            if { [Ermes::Tree::Get Solving_mode] eq "Read_X" } {
+                Error [= "Frequency sweep: 'Reuse saved solution' only works with one frequency."]
+            }
         }
         complex {
             if { [Ermes::Tree::Get Problem_mode] eq "Cold_plasma" } {

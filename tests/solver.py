@@ -8,7 +8,7 @@ from pathlib import Path
 
 from logic import run
 
-SOLVER = Path(__file__).resolve().parent.parent / "ermesv2.gid/exec/win/ERMES_20.0.4.exe"
+SOLVER = Path(__file__).resolve().parent.parent / "ermesv2.gid/exec/win/ERMES_20.0.6.exe"
 
 
 def solve(out, name):

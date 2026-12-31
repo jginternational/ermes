@@ -6,7 +6,7 @@ Find more information at:
 
 ## Problemtype for GiD
 
-`ermesv2.gid` is the GiD interface of ERMES 20.0.4. It needs GiD 18.0 or later.
+`ermesv2.gid` is the GiD interface of ERMES 20.0.6. It needs GiD 18.0 or later.
 Copy the folder (or a link to it) to the `problemtypes` folder of GiD and choose it in
 *Data > Problem type*.
 
@@ -40,10 +40,10 @@ Tests (Windows, Python 3, no windows are opened; `<out>` is any empty folder):
 python tests/logic.py    --gid "<GiD>" --out <out>
 python tests/solver.py   --gid "<GiD>" --out <out>
 python tests/compare.py  --gid "<GiD>" --classic <path>/ERMES.gid --out <out>
-python tests/examples.py --gid "<GiD>" --examples <ERMES-20.0.4>/Examples --out <out>
+python tests/examples.py --gid "<GiD>" --ermes <path> --out <out>
 ```
 
 `logic` checks the wizard, the automatic ports and the validation. `solver` solves two models
 with known solution. `compare` writes the same cases with the classic problemtype and this one.
-`examples` repeats the three examples of ERMES 20.0.4, and needs the classic problemtype
-installed in that GiD as `ERMES_20.0.4/ERMES`.
+`examples` repeats the three examples of ERMES 20.0.6; `<path>` is the folder that has
+`Examples` and `ERMES_20.0.6`. The classic problemtype must also be the 20.0.6 one.

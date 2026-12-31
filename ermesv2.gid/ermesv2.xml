@@ -3,7 +3,7 @@
 <Infoproblemtype version="1.0">
   <Program>
     <Name>ERMES</Name>
-    <Version>3.0</Version>   
+    <Version>3.1</Version>   
     <MinimumGiDVersion>18.0</MinimumGiDVersion>
     <CustomLibAutomatic>1</CustomLibAutomatic>
     <CustomLibNativeGroups>1</CustomLibNativeGroups>

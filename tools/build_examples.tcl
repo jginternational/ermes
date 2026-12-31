@@ -98,7 +98,7 @@ proc Start {} {
     array unset ::line_ids
 }
 proc Load { case units } {
-    GiD_Process Mescape Data Defaults ProblemType Yes ermesv2 escape
+    GiD_Process Mescape Data Defaults ProblemType Yes [file rootname $::env(ERMES_NEW)] escape
     Ermes::Wizard::ApplyCase $case
     Ermes::Tree::Set Length_units $units
 }

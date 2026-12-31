@@ -16,14 +16,6 @@ proc ::Ermes::Write::FrequencyMode {} {
     return [Ermes::Tree::Get Frequency_mode]
 }
 
-# Release, Debug or Read
-proc ::Ermes::Write::SolvingMode {} {
-    if { [FrequencyMode] eq "sweep" } {
-        return Release
-    }
-    return [Ermes::Tree::Get Solving_mode]
-}
-
 proc ::Ermes::Write::ToAngular { frequency } {
     return [Num [expr {6.283185307179586476925286766559*$frequency}]]
 }
@@ -35,7 +27,6 @@ proc ::Ermes::Write::Option { name commands } {
 
 proc ::Ermes::Write::General {} {
     set mode [Ermes::Tree::Get Problem_mode]
-    set solving_mode [SolvingMode]
     set element_type [Ermes::Tree::Get Element_type]
 
     Line "// Problem settings"
@@ -54,8 +45,9 @@ proc ::Ermes::Write::General {} {
         default { Command GeoTol_[string map {e- em} $tolerance] }
     }
     Option PBC_symmetry {Cyclic PBC_Cyclic Periodic PBC_Periodic}
-    Command ${solving_mode}_Mode
+    Command [Ermes::Tree::Get Solving_mode]_Mode
     Command $element_type
+    Command Imp_J_charge_[Ermes::Tree::Get Imp_J_charge]
     Command Potentials_[Ermes::Tree::Get Potentials]
     Command AV_Continuity_[Ermes::Tree::Get AV_continuity]
     Option Results_mode {Nodes Results_On_Nodes GP_1 Results_On_1GP GP_4 Results_On_4GP}
@@ -116,28 +108,9 @@ proc ::Ermes::Write::General {} {
     Line "// Initialize building"
     Line "ElementsGroup = Electromagnetic_Group;"
     Line
-    switch $solving_mode {
-        Debug {
-            Line "// Print normals and stop"
-            Command Print_High_Order_Mesh
-            foreach name {BOUNDARY_NORMALS CONTACT_NORMALS} {
-                Line "CalculateNodal($name);"
-                Line "PrintOnNodes($name);"
-            }
-            if { $mode eq "Cold_plasma" } {
-                Command Show_All_Plasma_Parameters
-            }
-            Command End_Debug_Mode
-        }
-        Read {
-            Line "// Read the saved solution"
-            Command Read_Solve_Print_File
-        }
-        default {
-            Line "// Build linear system and solve"
-            Command Build
-        }
-    }
+    # the solver does here what the solving mode needs, it does not always solve
+    Line "// Build linear system and solve"
+    Command Build
 }
 
 proc ::Ermes::Write::ExternalSolver {} {
@@ -196,6 +169,12 @@ proc ::Ermes::Write::PrintElectrostatic {} {
 
 proc ::Ermes::Write::PrintFullWave {} {
     set frequency_mode [FrequencyMode]
+    # not available for complex frequencies
+    if { [Ermes::Tree::IsOn Power_balance] && $frequency_mode ne "complex" } {
+        Line "// Power balance"
+        Command Calculate_Power_Balance
+        Line
+    }
     Line "// Calculate fields"
     foreach field {E H B J} {
         Command Calculate_$field
