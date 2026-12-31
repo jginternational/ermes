@@ -7,6 +7,6 @@
     <MinimumGiDVersion>18.0</MinimumGiDVersion>
     <CustomLibAutomatic>1</CustomLibAutomatic>
     <CustomLibNativeGroups>1</CustomLibNativeGroups>
-    <ImageFileBrowser>images/ico.png</ImageFileBrowser>
+    <ImageFileBrowser>images/ico.svg</ImageFileBrowser>
   </Program>
 </Infoproblemtype>

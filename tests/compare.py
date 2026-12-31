@@ -6,12 +6,12 @@ The order of the elements and the numbers of PROPERTIES[n] can change: the numbe
 replaced by the content of the property before comparing.
 """
 import argparse
-import os
 import re
-import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
+
+from logic import run
 
 HERE = Path(__file__).resolve().parent
 NUMBER = re.compile(r"(?<![\w.])-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?(?![\w.])")
@@ -84,18 +84,10 @@ def compare(classic, new):
 
 
 def run_gid(args):
-    out = args.out.resolve()
-    out.mkdir(parents=True, exist_ok=True)
-    for old in out.glob("*.dat"):
+    args.out.mkdir(parents=True, exist_ok=True)
+    for old in args.out.glob("*.dat"):
         old.unlink()
-    batch = out / "run.bch"
-    batch.write_text(f"*****TCL source {{{(HERE / 'cases.tcl').as_posix()}}}\n")
-    env = dict(os.environ, ERMES_TEST_OUT=out.as_posix(), ERMES_CLASSIC=args.classic.resolve().as_posix(),
-               ERMES_NEW=(HERE.parent / "ermesv2.gid").as_posix(),
-               TCL_LIBRARY=(args.gid / "scripts/tcl").as_posix(), TK_LIBRARY=(args.gid / "scripts/tk").as_posix())
-    subprocess.run([str(args.gid / "gid_Mesa/gid_offscreen.exe"), "-b", str(batch), "-n"], cwd=args.gid, env=env,
-                   timeout=300)
-    return (out / "log.txt").read_text(encoding="utf8", errors="replace")
+    return run(args.gid, "cases.tcl", args.out, ERMES_CLASSIC=args.classic.resolve().as_posix())
 
 
 def main():

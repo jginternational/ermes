@@ -1,7 +1,17 @@
-rem OutputFile: %2\%1.log
-rem ErrorFile: %2\%1.err
-del %2\%1.log
-del %2\%1.post.res
-del %2\%1.post.dat
-del %2\%1.err
-%3\exec\win\ERMES_20.0.4.exe %1 > %2\%1.info
+@ECHO OFF
+
+REM GiD runs this file with its own interpreter: only a few commands are allowed,
+REM and the modifiers like %~1 are not.
+REM
+REM ProblemName     = %1
+REM ProblemPath     = %2
+REM ProblemTypePath = %3
+
+REM OutputFile: "%2\%1.info"
+
+del "%2\%1.info"
+del "%2\%1.flavia.res"
+del "%2\%1.post.res"
+del "%2\%1.post.msh"
+
+"%3\exec\win\ERMES_20.0.4.exe" "%1" > "%2\%1.info"

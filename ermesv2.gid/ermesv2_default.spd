@@ -239,7 +239,7 @@
   <container n="ports" pn="Ports and incident waves" icon="port" state="[Ermes::Tree::InMode Full_wave Cold_plasma]">
     <condition n="Port_TE10" pn="Rectangular waveguide port (TE10)" ov="surface" ovm="face_element" icon="port-rect" help="Port in vacuum. Use one group for each port." groups_icon="group">
       <value n="Port_ID" pn="Port number" v="1" values="1,2,3,4,5,6,7,8,9" dict="1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9" help="Each port needs its own number."/>
-      <value n="Port_use" pn="Use as" v="excite_measure" values="excite_measure,excite,measure" dict="excite_measure,Port with S-parameters,excite,Port only,measure,S-parameters only" help="S-parameters are written to the .info file and to the Integrals folder."/>
+      <value n="Port_use" pn="Use as" v="excite_measure" values="excite_measure,excite,measure" dict="excite_measure,Port with S-parameters,excite,Port only,measure,S-parameters only" help="S-parameters are written to the .info file and to the Integrals folder. They need only one port with an input amplitude other than 0."/>
       <value n="Mod_Ein" pn="Input amplitude" v="1.0" string_is="double" help="sqrt(2 P), P = input power in W. Use 0 for an output port."/>
       <value n="Phas_Ein" pn="Input phase" v="0.0" string_is="double" unit_magnitude="Angle" units="deg"/>
       <value n="Port_geometry" pn="Port corners" v="Auto" values="Auto,Manual" dict="Auto,From the surface,Manual,Typed by hand" help="From the surface: they are computed from the assigned rectangle.">
@@ -256,7 +256,7 @@
     </condition>
     <condition n="Port_TEM" pn="Coaxial port (TEM)" ov="surface" ovm="face_element" icon="port-coax" help="Use one group for each port." groups_icon="group">
       <value n="Port_ID" pn="Port number" v="1" values="1,2,3,4,5,6,7,8,9" dict="1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9" help="Each port needs its own number."/>
-      <value n="Port_use" pn="Use as" v="excite_measure" values="excite_measure,excite,measure" dict="excite_measure,Port with S-parameters,excite,Port only,measure,S-parameters only" help="S-parameters are written to the .info file and to the Integrals folder."/>
+      <value n="Port_use" pn="Use as" v="excite_measure" values="excite_measure,excite,measure" dict="excite_measure,Port with S-parameters,excite,Port only,measure,S-parameters only" help="S-parameters are written to the .info file and to the Integrals folder. They need only one port with an input amplitude other than 0."/>
       <value n="Mod_Ein" pn="Input amplitude" v="1.0" string_is="double" help="sqrt(2 P), P = input power in W. Use 0 for an output port."/>
       <value n="Phas_Ein" pn="Input phase" v="0.0" string_is="double" unit_magnitude="Angle" units="deg"/>
       <value n="Epr_coax" pn="Relative permittivity" v="1.0" string_is="double_positive_non_zero" help="Of the medium inside the coaxial line."/>

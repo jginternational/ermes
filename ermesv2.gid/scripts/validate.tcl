@@ -9,6 +9,10 @@ proc ::Ermes::Validate::Error { message } {
     lappend errors $message
 }
 
+proc ::Ermes::Validate::Message { errors } {
+    return "[= "The calculation can't start:"]\n\n- [join $errors "\n- "]"
+}
+
 # Returns the list of errors found
 proc ::Ermes::Validate::Run {} {
     variable errors

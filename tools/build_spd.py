@@ -290,7 +290,8 @@ with tag("ermes_data", version="3.0"):
     with container("ports", "Ports and incident waves", icon="port", state=modes(FW, CP)):
         ids = [str(i) for i in range(1, 10)]
         use = [("excite_measure", "Port with S-parameters"), ("excite", "Port only"), ("measure", "S-parameters only")]
-        use_help = "S-parameters are written to the .info file and to the Integrals folder."
+        use_help = "S-parameters are written to the .info file and to the Integrals folder. "\
+                   "They need only one port with an input amplitude other than 0."
         geo = [("Auto", "From the surface"), ("Manual", "Typed by hand")]
         with condition("Port_TE10", "Rectangular waveguide port (TE10)", "surface", icon="port-rect",
                        help="Port in vacuum. Use one group for each port."):

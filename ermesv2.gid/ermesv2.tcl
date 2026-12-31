@@ -1,4 +1,4 @@
-# ERMES problemtype for GiD: events and menus
+# ERMES problemtype for GiD: events
 
 namespace eval ::Ermes {
     variable problemtype_dir ""
@@ -8,9 +8,18 @@ namespace eval ::Ermes {
 
 proc GiD_Event_InitProblemtype { dir } {
     set ::Ermes::problemtype_dir $dir
-    foreach name {tree ports validate write/write write/mesh write/properties write/general} {
+    foreach name {tree ports validate write/write write/mesh write/properties write/general gui wizard} {
         source [file join $dir scripts $name.tcl]
     }
+    Ermes::Gui::Start
+}
+
+proc GiD_Event_EndProblemtype {} {
+    Ermes::Gui::End
+}
+
+proc GiD_Event_ChangedLanguage { language } {
+    Ermes::Gui::CreateMenu
 }
 
 proc GiD_Event_AfterWriteCalculationFile { filename errorflag } {
@@ -20,7 +29,7 @@ proc GiD_Event_AfterWriteCalculationFile { filename errorflag } {
     }
     set errors [Ermes::Validate::Run]
     if { [llength $errors] } {
-        WarnWin "[= {The calculation can't start:}]\n\n- [join $errors "\n- "]"
+        WarnWin [Ermes::Validate::Message $errors]
         return -cancel-
     }
     if { [catch { Ermes::Write::All $filename }] } {
