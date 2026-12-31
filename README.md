@@ -1,14 +1,23 @@
-# ermes
-Finite element code in frequency domain.
-Find more information at:
-- http://tts.cimne.com/ermes/
-- https://ruben-otin.blogspot.com/
+# ERMES
+
+ERMES is an open-source finite element code that solves Maxwell's equations in the frequency
+domain, from electrostatics and eddy currents to waveguides, antennas and plasma. This
+repository contains its interface for the pre- and postprocessor
+[GiD](https://www.gidsimulation.com).
+
+- Project page, with videos: https://jginternational.github.io/ermes/
+- ERMES, its source code and its manual: https://github.com/Ruben-Otin/ERMES-20.0.6
+- News and publications: https://ruben-otin.blogspot.com/
 
 ## Problemtype for GiD
 
 `ermesv2.gid` is the GiD interface of ERMES 20.0.6. It needs GiD 18.0 or later.
-Copy the folder (or a link to it) to the `problemtypes` folder of GiD and choose it in
-*Data > Problem type*.
+
+1. Copy the folder `ermesv2.gid` (or a link to it) to the `problemtypes` folder of GiD.
+2. Start GiD and choose it in *Data > Problem type*.
+3. Open the wizard, or one of the [ten example models](examples/README.md).
+
+The solver is included, for Windows and Linux.
 
 - **Wizard** (*ERMES > Wizard*, or the first button of the toolbar): sets up waveguides,
   eddy currents and electrostatics step by step.
@@ -17,8 +26,6 @@ Copy the folder (or a link to it) to the `problemtypes` folder of GiD and choose
 - **Check data**: lists what is missing or wrong. It also runs before each calculation.
 
 Projects of the classic problemtype (`ERMES.gid`) can't be opened with this one.
-
-There are ten models ready to calculate in [examples](examples/README.md).
 
 ## Development
 
@@ -47,3 +54,15 @@ python tests/examples.py --gid "<GiD>" --ermes <path> --out <out>
 with known solution. `compare` writes the same cases with the classic problemtype and this one.
 `examples` repeats the three examples of ERMES 20.0.6; `<path>` is the folder that has
 `Examples` and `ERMES_20.0.6`. The classic problemtype must also be the 20.0.6 one.
+
+## Citation
+
+Publications that use ERMES must cite:
+
+> R. Otin, "ERMES 20.0: Open-source finite element tool for computational electromagnetics in
+> the frequency domain", *Computer Physics Communications*, Vol. 310, 109521, 2025.
+
+## License
+
+ERMES is distributed under the BSD 2-Clause license, Copyright (c) 2013 Ruben Otin, CIMNE.
+The licenses of the libraries inside the solver are in `ermesv2.gid/exec/licenses`.

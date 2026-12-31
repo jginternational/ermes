@@ -56,7 +56,7 @@ proc ::Ermes::Gui::CreateMenu {} {
         "Import/export materials..." Ermes::Gui::ImportExportMaterials \
         --- "" \
         "Solver output" [list PWViewOutput] \
-        "ERMES web page" [list VisitWeb "http://tts.cimne.com/ermes/"]] {
+        "ERMES web page" [list VisitWeb "https://jginternational.github.io/ermes/"]] {
         GiDMenu::InsertOption "ERMES" [list $name] $position PRE $command "" "" insert =
         incr position
     }
