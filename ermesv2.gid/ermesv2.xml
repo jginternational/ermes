@@ -2,11 +2,11 @@
 <!-- -*- coding: utf-8;-*- -->
 <Infoproblemtype version="1.0">
   <Program>
-    <Name>Ermes</Name>
-    <Version>2.0</Version>   
-    <MinimumGiDVersion>14.0.0</MinimumGiDVersion>
+    <Name>ERMES</Name>
+    <Version>3.1</Version>   
+    <MinimumGiDVersion>18.0</MinimumGiDVersion>
     <CustomLibAutomatic>1</CustomLibAutomatic>
     <CustomLibNativeGroups>1</CustomLibNativeGroups>
-    <ImageFileBrowser>images/ico.png</ImageFileBrowser>
+    <ImageFileBrowser>images/ico.svg</ImageFileBrowser>
   </Program>
 </Infoproblemtype>
