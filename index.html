@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERMES for GiD: electromagnetic simulation</title>
+<meta name="description" content="Open-source finite element simulation of electromagnetic fields in the frequency domain, with a guided interface in GiD.">
+<meta property="og:title" content="ERMES for GiD">
+<meta property="og:description" content="Open-source electromagnetic simulation, set up in five steps inside GiD.">
+<meta property="og:image" content="https://jginternational.github.io/ermes/img/film.jpg">
+<link rel="icon" href="icon.svg">
+<style>
+:root{--bg:#081222;--panel:#0f1f38;--line:#24395a;--text:#eef3fa;--soft:#a9b8cd;--orange:#f0902f;--blue:#7fbcf7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:var(--blue)}
+a:focus-visible,video:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.w{max-width:1120px;margin:auto;padding:0 24px}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:16px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:700;color:var(--text);text-decoration:none}
+nav{display:flex;gap:22px}
+nav a{white-space:nowrap;color:var(--soft);text-decoration:none}
+nav a:hover{color:var(--text)}
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0 0 0 auto;width:min(60%,900px);background:url(img/hero.jpg) center/cover;-webkit-mask:linear-gradient(90deg,#0000,#000 38%);mask:linear-gradient(90deg,#0000,#000 38%)}
+.hero .w{position:relative}
+.hero .w{padding-top:112px;padding-bottom:120px}
+h1{font-size:clamp(2.4rem,5.2vw,3.8rem);line-height:1.08;margin:0 0 20px;max-width:9em;text-wrap:balance}
+.hero p{max-width:27em;font-size:1.15rem;margin:0 0 30px;color:#d5deeb}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{padding:12px 22px;border-radius:8px;font-weight:600;text-decoration:none;border:1px solid var(--blue);color:var(--text);background:#081222b0}
+.btn.main{background:var(--orange);border-color:var(--orange);color:#1b1002}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.2;margin:0 0 12px;text-wrap:balance}
+h3{margin:0 0 6px;font-size:1.15rem}
+.lead{color:var(--soft);max-width:42em;margin:0 0 34px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+figure img,figure video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#000}
+figure video{aspect-ratio:16/9}
+figcaption{padding:18px 20px 20px}
+figcaption p{margin:0;color:var(--soft);font-size:1rem}
+.two{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center}
+.two img{width:100%;border-radius:10px;display:block}
+ol{padding-left:1.3em;margin:0}
+ol li{margin-bottom:12px}
+ol li::marker{color:var(--orange);font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:620px}
+th,td{text-align:left;padding:13px 16px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:600}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+td.e{color:var(--orange);font-weight:600}
+code{background:var(--panel);padding:2px 6px;border-radius:4px;font-size:.92em}
+.film{margin-bottom:24px}
+blockquote{margin:0;padding:20px 24px;background:var(--panel);border-radius:10px;max-width:46em}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--soft);font-size:.95rem}
+@media(max-width:820px){.g3,.two{grid-template-columns:1fr}.two{gap:28px}section{padding:52px 0}.hero .w{padding-top:72px;padding-bottom:80px}
+.hero::before{width:100%;opacity:.3}nav{gap:16px}nav .o{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="brand" href="#top"><img src="icon.svg" width="28" height="28" alt="">ERMES</a>
+<nav aria-label="Sections"><a class="o" href="#fields">Uses</a><a href="#videos">Videos</a><a class="o" href="#results">Results</a><a href="#start">Get started</a><a href="https://github.com/jginternational/ermes">GitHub</a></nav>
+</div></header>
+<main id="top">
+<div class="hero"><div class="w">
+<h1>See the electromagnetic field</h1>
+<p>ERMES solves Maxwell's equations with finite elements in the frequency domain. It is open source, and a wizard inside GiD takes you from the geometry to the result.</p>
+<div class="btns"><a class="btn main" href="#start">Get started</a><a class="btn" href="#videos">Watch the videos</a></div>
+</div></div>
+
+<section id="fields"><div class="w">
+<h2>From a static voltage to a travelling wave</h2>
+<p class="lead">The same program covers static, low-frequency and high-frequency problems. These three fields were calculated with ERMES from the example models; the heights are illustrative.</p>
+<div class="g3">
+<figure><img src="img/waveguide.jpg" alt="Electric field of a wave going round a 90 degree waveguide bend"><figcaption><h3>Waveguides and filters</h3><p>S-parameters of every port, frequency sweeps and the wave in motion.</p></figcaption></figure>
+<figure><img src="img/heating.jpg" alt="Ring of heat in an aluminium disc under a coil"><figcaption><h3>Eddy currents</h3><p>Coils, induction heating and forces in conductors.</p></figcaption></figure>
+<figure><img src="img/horn.jpg" alt="Wave leaving a horn antenna"><figcaption><h3>Antennas and scattering</h3><p>Open boundaries, incident waves and power flow.</p></figcaption></figure>
+</div>
+<p class="lead" style="margin:28px 0 0">It also solves electrostatics and direct currents, and cold plasma problems from fusion research.</p>
+</div></section>
+
+<section><div class="w two">
+<div><h2>Five steps in the wizard</h2>
+<ol><li><b>Case.</b> Waveguides, eddy currents or electrostatics.</li><li><b>Settings.</b> Units and frequency, with the real size of the model to check them.</li><li><b>Materials.</b> Pick volumes, then fill the rest with one click.</li><li><b>Boundaries and sources.</b> Port corners and sizes are read from the surface you pick.</li><li><b>Mesh and run.</b> It suggests an element size and checks the data first.</li></ol>
+<p style="color:var(--soft);margin-bottom:0">Everything else is in the data tree, which only shows what applies to your analysis.</p></div>
+<img src="img/wizard.jpg" alt="First step of the ERMES wizard, with the three kinds of case">
+</div></section>
+
+<section id="videos"><div class="w">
+<h2>Videos</h2>
+<p class="lead">A one-minute presentation, and three tutorials that build a model from start to finish. The tutorials have captions on screen and no sound.</p>
+<figure class="film"><video controls preload="none" poster="img/film.jpg" src="video/ermes.mp4" aria-label="ERMES presentation"></video></figure>
+<div class="g3">
+<figure><video controls preload="none" poster="img/waveguide.jpg" src="video/waveguide-bend.mp4" aria-label="Waveguide bend tutorial"></video><figcaption><h3>1. Waveguide bend</h3><p>Ports, S-parameters and the wave in time.</p></figcaption></figure>
+<figure><video controls preload="none" poster="img/horn.jpg" src="video/horn-antenna.mp4" aria-label="Horn antenna tutorial"></video><figcaption><h3>2. Horn antenna</h3><p>Radiation through an open boundary.</p></figcaption></figure>
+<figure><video controls preload="none" poster="img/heating.jpg" src="video/induction-heating.mp4" aria-label="Induction heating tutorial"></video><figcaption><h3>3. Induction heating</h3><p>A coil above an aluminium disc.</p></figcaption></figure>
+</div></div></section>
+
+<section id="results"><div class="w">
+<h2>Example models you can check</h2>
+<p class="lead">The examples come ready to mesh and calculate. Four of them can be compared with a reference value.</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Model</th><th scope="col">Quantity</th><th scope="col">ERMES</th><th scope="col">Reference</th></tr></thead>
+<tbody>
+<tr><td>PTFE window in a WR-90 waveguide, 10 GHz</td><td>Reflection, |S11|</td><td class="n e">0.491</td><td class="n">0.491 (theory)</td></tr>
+<tr><td>50 ohm coaxial line with a PTFE bead, 4 GHz</td><td>Reflection, |S11|</td><td class="n e">0.329</td><td class="n">0.335 (theory)</td></tr>
+<tr><td>Capacitor with two layers, 100 V</td><td>Electric field in the PTFE</td><td class="n e">37,838 V/m</td><td class="n">37,838 V/m (theory)</td></tr>
+<tr><td>Coil over an aluminium disc, 200 Hz</td><td>Heat in the disc</td><td class="n e">0.76 W</td><td class="n">0.75 W (coupled rings model)</td></tr>
+</tbody></table></div>
+<p style="margin:24px 0 0"><a href="https://github.com/jginternational/ermes/tree/feature/ermes-redesign/examples">See all the example models</a></p>
+</div></section>
+
+<section id="start"><div class="w">
+<h2>Get started</h2>
+<p class="lead">You need <a href="https://www.gidsimulation.com">GiD</a> 18.0 or later, on Windows or Linux. The solver is included.</p>
+<ol>
+<li><a href="https://github.com/jginternational/ermes/archive/refs/heads/feature/ermes-redesign.zip">Download the interface</a> and unzip it.</li>
+<li>Copy the folder <code>ermesv2.gid</code> to the <code>problemtypes</code> folder of GiD.</li>
+<li>Start GiD and choose it in <b>Data &gt; Problem type</b>.</li>
+<li>Open <b>ERMES &gt; Wizard</b>, or load a model from the <code>examples</code> folder.</li>
+</ol>
+<p style="color:var(--soft)">Projects made with the classic interface (<code>ERMES.gid</code>) can't be opened with this one.</p>
+<p style="margin-bottom:0">The source code of the solver and the manual are in the <a href="https://github.com/Ruben-Otin/ERMES-20.0.6">ERMES repository</a>.</p>
+</div></section>
+
+<section><div class="w">
+<h2>Cite ERMES</h2>
+<p class="lead">Publications that use ERMES must cite:</p>
+<blockquote>R. Otin, "ERMES 20.0: Open-source finite element tool for computational electromagnetics in the frequency domain", <i>Computer Physics Communications</i>, Vol. 310, 109521, 2025.</blockquote>
+</div></section>
+</main>
+<footer><div class="w">ERMES is distributed under the BSD 2-Clause license. Copyright (c) 2013 Ruben Otin, CIMNE. <a href="https://ruben-otin.blogspot.com/">News and publications</a></div></footer>
+</body>
+</html>
