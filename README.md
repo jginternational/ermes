@@ -32,7 +32,7 @@ There are ten models ready to calculate in [examples](examples/README.md).
 | `tools/build_spd.py` | Generates `ermesv2_default.spd`: edit this file, not the .spd |
 | `tools/build_icons.py` | Generates the icons |
 | `tools/build_examples.py` | Creates, solves and checks the models of `examples/` |
-| `docs/` | Design and decisions (in Spanish) |
+| `docs/` | Design and decisions |
 
 Tests (Windows, Python 3, no windows are opened; `<out>` is any empty folder):
 

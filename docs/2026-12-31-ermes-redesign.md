@@ -1,73 +1,75 @@
-# ERMES para GiD 18: rediseño del problemtype
+# ERMES for GiD 18: redesign of the problemtype
 
-## Objetivo
+## Goal
 
-Sustituir la interfaz clásica (`ERMES.gid`: .cnd/.mat/.prb/.bas) por un problemtype
-customlib (`ermesv2.gid`) más fácil de usar, sin tocar el solver.
+Replace the classic interface (`ERMES.gid`: .cnd/.mat/.prb/.bas) with a customlib
+problemtype (`ermesv2.gid`) that is easier to use, without touching the solver.
 
-Decidido con Javi (31-12-2026):
+Agreed with Javi (2026-12-31):
 
-- Árbol rediseñado por flujo de trabajo, más un asistente para casos típicos.
-- Solo proyectos nuevos: no hay conversor de proyectos clásicos.
-- GiD 18.0 como mínimo.
-- Trabajo en la rama `feature/ermes-redesign`; `ERMES-20.0.4` no se modifica.
+- Tree redesigned around the workflow, plus a wizard for typical cases.
+- New projects only: there is no converter for classic projects.
+- GiD 18.0 or later.
+- Work in the branch `feature/ermes-redesign`; `ERMES-20.0.4` is not modified.
+- Everything in English: interface, documentation and videos.
 
-## Contrato con el solver
+## Contract with the solver
 
-El ejecutable lee `<proyecto>.dat` y `<proyecto>-1.dat` ... `-19.dat`. El contenido debe
-ser equivalente al del problemtype clásico para los mismos datos. "Equivalente" significa:
-mismas órdenes, mismos nodos y elementos, mismas propiedades. Pueden cambiar el orden de
-los elementos y la numeración de `PROPERTIES[n]`, que es interna.
+The executable reads `<project>.dat` and `<project>-1.dat` ... `-19.dat`. The content must be
+equivalent to that of the classic problemtype for the same data. "Equivalent" means: same
+commands, same nodes and elements, same properties. The order of the elements and the
+numbering of `PROPERTIES[n]`, which is internal, can change.
 
-## Enfoques considerados
+## Approaches considered
 
-1. **Completar el árbol existente** (copia 1:1 de los libros clásicos). Rápido, pero
-   mantiene nombres crípticos y obliga a crear "materiales" que no lo son.
-2. **Árbol nuevo con datos en la propia asignación** (elegido). Puertos, ondas y fuentes
-   guardan sus datos en el grupo al que se aplican.
-3. **Solo asistente, sin árbol**. Atractivo para principiantes, insuficiente para plasma
-   o ajustes avanzados.
+1. **Complete the existing tree** (1:1 copy of the classic books). Quick, but it keeps
+   cryptic names and forces the user to create "materials" that are not materials.
+2. **New tree with the data in the assignment itself** (chosen). Ports, waves and sources
+   keep their data in the group they are applied to.
+3. **Wizard only, without a tree**. Attractive for beginners, not enough for plasma or
+   advanced settings.
 
-## Árbol
+## Tree
 
-| Apartado | Contenido |
+| Section | Content |
 |---|---|
-| Problem | Tipo de análisis y unidad de la geometría |
-| Formulation | Elemento finito, incógnitas, simetría |
-| Frequency | Única, barrido o compleja (oculto en electrostática) |
-| Materials | Biblioteca de materiales |
-| Volumes | Material de cada volumen; región de plasma frío |
-| Boundary conditions | PEC, PMC, TEC, tensión, contorno abierto, flujo, periódicas, Robin importado |
-| Ports and incident waves | Guía rectangular TE10, coaxial TEM, onda plana, haz gaussiano |
-| Current sources | Densidad de corriente (5 tipos en una sola condición) |
-| Results | Campos a visualizar, animación, integrales, formato |
-| Solver | Tipo, tolerancia, iteraciones, hilos |
-| Advanced | Estabilización, singularidades, normales, importación/exportación |
+| Problem | Type of analysis and unit of the geometry |
+| Formulation | Finite element, unknowns, symmetry |
+| Frequency | Single, sweep or complex (hidden in electrostatics) |
+| Materials | Material library |
+| Volumes | Material of each volume; cold plasma region |
+| Boundary conditions | PEC, PMC, TEC, voltage, open boundary, flux, periodic, imported Robin |
+| Ports and incident waves | Rectangular waveguide TE10, coaxial TEM, plane wave, Gaussian beam |
+| Current sources | Current density (5 types in a single condition) |
+| Results | Fields to display, animation, integrals, format |
+| Solver | Type, tolerance, iterations, threads |
+| Advanced | Stabilization, singularities, normals, import/export |
 
-Solo se muestra lo que aplica al modo elegido.
+Only what applies to the chosen mode is shown.
 
-## Mejoras de uso
+## Usability improvements
 
-- **Puertos automáticos**: esquinas (TE10) y centro/diámetros (coaxial) se calculan a
-  partir de la superficie asignada. Se pueden introducir a mano.
-- **Parámetros S desde el propio puerto**: ya no hay que asignar dos veces la superficie.
-- **Unidades** en frecuencia, ángulos y tensiones; el solver sigue recibiendo SI.
-- **Vectores** en un solo campo, con selección de puntos en el modelo.
-- **Validación previa** con mensajes concretos, antes de lanzar el solver.
+- **Automatic ports**: corners (TE10) and centre/diameters (coaxial) are computed from the
+  assigned surface. They can also be entered by hand.
+- **S-parameters from the port itself**: the surface no longer has to be assigned twice.
+- **Units** in frequency, angles and voltages; the solver still receives SI.
+- **Vectors** in a single field, with points picked in the model.
+- **Checks before calculating**, with specific messages, before the solver starts.
 
-## Detalles que conviene conocer
+## Details worth knowing
 
-- El lector del solver no admite exponentes (`1e-6`): se escribe siempre en notación fija.
-- GiD ejecuta `ermesv2.win.bat` con su propio intérprete, no con `cmd`: no admite `%~1`.
-- En una superficie interior, compartida por dos volúmenes, solo se escribe la cara del
-  tetraedro de número menor, como hace el clásico.
-- Si un nodo recibe varias tensiones manda la superficie, luego la línea y luego el punto,
-  como en el clásico.
-- El solver solo calcula los parámetros S si hay un único puerto con amplitud distinta de 0.
-- Las mallas cuadráticas se admiten: solo se escriben los cuatro vértices.
-- Diferencia intencionada con el clásico: la animación escribe siempre 32 pasos. El clásico
-  redondea el tiempo y a veces escribe 33.
+- The reader of the solver does not accept exponents (`1e-6`): numbers are always written in
+  fixed notation.
+- GiD runs `ermesv2.win.bat` with its own interpreter, not with `cmd`: it does not accept `%~1`.
+- On an inner surface, shared by two volumes, only the face of the tetrahedron with the lower
+  number is written, as the classic problemtype does.
+- If a node receives several voltages, the surface comes first, then the line and then the
+  point, as in the classic problemtype.
+- The solver only computes the S-parameters if exactly one port has a non-zero amplitude.
+- Quadratic meshes are accepted: only the four vertices are written.
+- Intended difference with the classic problemtype: the animation always writes 32 steps. The
+  classic one rounds the time and sometimes writes 33.
 
-## Fuera de alcance
+## Out of scope
 
-Conversor de proyectos clásicos, cambios en el solver, traducción del manual.
+Converter for classic projects, changes in the solver, translation of the manual.
