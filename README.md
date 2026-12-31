@@ -18,6 +18,8 @@ Copy the folder (or a link to it) to the `problemtypes` folder of GiD and choose
 
 Projects of the classic problemtype (`ERMES.gid`) can't be opened with this one.
 
+There are ten models ready to calculate in [examples](examples/README.md).
+
 ## Development
 
 | Folder | Content |
@@ -29,6 +31,7 @@ Projects of the classic problemtype (`ERMES.gid`) can't be opened with this one.
 | `ermesv2.gid/scripts/gui.tcl`, `wizard.tcl` | Menu, toolbar and wizard |
 | `tools/build_spd.py` | Generates `ermesv2_default.spd`: edit this file, not the .spd |
 | `tools/build_icons.py` | Generates the icons |
+| `tools/build_examples.py` | Creates, solves and checks the models of `examples/` |
 | `docs/` | Design and decisions (in Spanish) |
 
 Tests (Windows, Python 3, no windows are opened; `<out>` is any empty folder):

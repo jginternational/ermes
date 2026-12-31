@@ -14,7 +14,7 @@ def run(gid, script, out, **variables):
     out.mkdir(parents=True, exist_ok=True)
     batch = out / "run.bch"
     batch.write_text(f"*****TCL source {{{(HERE / script).as_posix()}}}\n")
-    env = dict(os.environ, ERMES_TEST_OUT=out.as_posix(), ERMES_NEW=(HERE.parent / "ermesv2.gid").as_posix(),
+    env = dict(os.environ, ERMES_TEST_OUT=out.as_posix(), ERMES_NEW=variables.pop("ERMES_NEW", (HERE.parent / "ermesv2.gid").as_posix()),
                TCL_LIBRARY=(gid / "scripts/tcl").as_posix(), TK_LIBRARY=(gid / "scripts/tk").as_posix(), **variables)
     subprocess.run([str(gid / "gid_Mesa/gid_offscreen.exe"), "-b", str(batch), "-n"], cwd=gid, env=env, timeout=300)
     return (out / "log.txt").read_text(encoding="utf8", errors="replace")

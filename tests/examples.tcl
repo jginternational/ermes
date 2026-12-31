@@ -20,7 +20,11 @@ proc Write { kind } {
 }
 # the mesh already exists, so the groups must include it
 proc Assign { condition over ids args } {
-    set group [Ermes::Wizard::NewGroup $condition $over $ids]
+    set title [dict get {
+        material_region Material PEC "Metal wall" Port_TE10 Port Current_density Coil Voltage_Full_wave Voltage
+        Plane_wave "Plane wave" Volume_integral Integral
+    } $condition]
+    set group [Ermes::Wizard::NewGroup $title $over $ids]
     GiD_EntitiesGroups assign $group -also_its_mesh ${over}s $ids
     Ermes::Tree::Assign $condition $group $over $args
 }
@@ -93,6 +97,9 @@ if { [catch {
         }
     }
     Write new
+    # the model with the new problemtype is kept
+    file mkdir $out/model
+    GiD_Process Mescape Files SaveAs $out/model/$name.gid escape
 }] } {
     Log "ERROR $::errorInfo"
 }

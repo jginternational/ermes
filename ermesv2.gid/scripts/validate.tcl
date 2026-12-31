@@ -97,7 +97,7 @@ proc ::Ermes::Validate::CheckGroups {} {
                     }
                 }
             }
-            if { !$count } {
+            if { !$count && [GiD_Info Mesh NumElements Tetrahedra] } {
                 Error [= "%s: the group '%s' has no mesh. Is it empty, or was the mesh generated before assigning it?" $label $group]
             }
         }

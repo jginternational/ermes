@@ -1,1 +1,15 @@
 *.lnk
+# examples: the mesh and the results are created again by GiD and ERMES
+examples/*.gid/*.msh
+examples/*.gid/*.dat
+examples/*.gid/*.info
+examples/*.gid/*.res
+examples/*.gid/*.lck
+examples/*.gid/*.bin
+examples/*.gid/Integrals/
+examples/*.gid/Fields/
+examples/*.gid/Desktop.ini
+examples/*.gid/gid_project.ico
+__pycache__/
+# videos: too big for the repository
+videos/

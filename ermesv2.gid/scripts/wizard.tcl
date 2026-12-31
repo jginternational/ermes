@@ -308,7 +308,7 @@ proc ::Ermes::Wizard::Open {} {
         grid anchor $window.buttons center
         grid columnconfigure $window 2 -weight 1
         grid rowconfigure $window 0 -weight 1
-        wm minsize $window 640 420
+        wm minsize $window 780 470
     }
     ShowStep
 }
@@ -359,9 +359,10 @@ proc ::Ermes::Wizard::Image { name width } {
     return [gid_themes::ImageCreatePhoto [file join $::Ermes::problemtype_dir images $name.svg] -svg_width $width]
 }
 
-# Paragraph that adapts its lines to the width
+# Paragraph that adapts its lines to the width. It does not ask for any width (-width 1):
+# otherwise the lines change the width, the width changes the lines, and Tk never ends
 proc ::Ermes::Wizard::Text { w text } {
-    ttk::label $w -text $text -justify left -wraplength 420
+    ttk::label $w -text $text -justify left -width 1 -wraplength 420
     bind $w <Configure> {%W configure -wraplength %w}
     return $w
 }
