@@ -41,9 +41,6 @@ proc ::Ermes::Validate::CheckMesh {} {
     if { ![GiD_Info Mesh NumElements Tetrahedra] } {
         Error [= "There are no tetrahedra. Generate the mesh first."]
     }
-    if { [GiD_Info Project Quadratic] } {
-        Error [= "Use a linear mesh: ERMES creates the high order nodes (Mesh > Quadratic type > Normal)."]
-    }
     foreach type {Hexahedra Pyramid} {
         if { [GiD_Info Mesh NumElements $type] } {
             Error [= "ERMES does not support elements of type %s. Mesh the volumes with tetrahedra." $type]

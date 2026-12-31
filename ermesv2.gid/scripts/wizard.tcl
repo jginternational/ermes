@@ -694,7 +694,10 @@ proc ::Ermes::Wizard::GenerateMesh {} {
         return
     }
     set confirm [expr {[lindex [GiD_Info Mesh] 0] ? "Yes" : ""}]
-    GiD_Process Mescape Meshing Generate {*}$confirm $data(mesh_size) MeshingParametersFrom=Preferences Mescape
+    # keep the options of a model that was already meshed
+    set last [GiD_Info Project LastElementSize]
+    set from [expr {[string is double -strict $last] && $last > 0 ? "Model" : "Preferences"}]
+    GiD_Process Mescape Meshing Generate {*}$confirm $data(mesh_size) MeshingParametersFrom=$from Mescape
     if { [winfo exists $window] } {
         ShowStep
     }

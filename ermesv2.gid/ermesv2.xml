@@ -2,7 +2,7 @@
 <!-- -*- coding: utf-8;-*- -->
 <Infoproblemtype version="1.0">
   <Program>
-    <Name>Ermes</Name>
+    <Name>ERMES</Name>
     <Version>3.0</Version>   
     <MinimumGiDVersion>18.0</MinimumGiDVersion>
     <CustomLibAutomatic>1</CustomLibAutomatic>
