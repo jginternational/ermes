@@ -12,11 +12,11 @@ proc Load { path } {
 proc Write { kind } {
     set files [file rootname [GiD_Info Project ModelName]].gid/$::name
     file delete {*}[glob -nocomplain $files*.dat]
-    set time [time { GiD_Process Mescape Files WriteCalcFile }]
+    GiD_Process Mescape Files WriteCalcFile
     foreach file [glob $files*.dat] {
         file copy -force $file $::out/$::name-$kind[string range [file tail $file] [string length $::name] end]
     }
-    Log "written $kind in [expr {[lindex $time 0]/1000000}] s"
+    Log "written $kind"
 }
 # the mesh already exists, so the groups must include it
 proc Assign { condition over ids args } {

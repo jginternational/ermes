@@ -32,14 +32,15 @@ los elementos y la numeración de `PROPERTIES[n]`, que es interna.
 
 | Apartado | Contenido |
 |---|---|
-| Problem setup | Modo, formulación, incógnitas, simetría, unidad de la geometría |
+| Problem | Tipo de análisis y unidad de la geometría |
+| Formulation | Elemento finito, incógnitas, simetría |
 | Frequency | Única, barrido o compleja (oculto en electrostática) |
-| Materials | Biblioteca de materiales IHL |
-| Domains | Material de cada volumen; región de plasma frío |
-| Boundary conditions | PEC, PMC, TEC, tensión, campo lejano, periódicas, flujo, Robin importado |
-| Ports and waves | Guía rectangular TE10, coaxial TEM, onda plana, haz gaussiano |
+| Materials | Biblioteca de materiales |
+| Volumes | Material de cada volumen; región de plasma frío |
+| Boundary conditions | PEC, PMC, TEC, tensión, contorno abierto, flujo, periódicas, Robin importado |
+| Ports and incident waves | Guía rectangular TE10, coaxial TEM, onda plana, haz gaussiano |
 | Current sources | Densidad de corriente (5 tipos en una sola condición) |
-| Results | Campos a visualizar, integrales |
+| Results | Campos a visualizar, animación, integrales, formato |
 | Solver | Tipo, tolerancia, iteraciones, hilos |
 | Advanced | Estabilización, singularidades, normales, importación/exportación |
 
@@ -53,6 +54,19 @@ Solo se muestra lo que aplica al modo elegido.
 - **Unidades** en frecuencia, ángulos y tensiones; el solver sigue recibiendo SI.
 - **Vectores** en un solo campo, con selección de puntos en el modelo.
 - **Validación previa** con mensajes concretos, antes de lanzar el solver.
+
+## Detalles que conviene conocer
+
+- El lector del solver no admite exponentes (`1e-6`): se escribe siempre en notación fija.
+- GiD ejecuta `ermesv2.win.bat` con su propio intérprete, no con `cmd`: no admite `%~1`.
+- En una superficie interior, compartida por dos volúmenes, solo se escribe la cara del
+  tetraedro de número menor, como hace el clásico.
+- Si un nodo recibe varias tensiones manda la superficie, luego la línea y luego el punto,
+  como en el clásico.
+- El solver solo calcula los parámetros S si hay un único puerto con amplitud distinta de 0.
+- Las mallas cuadráticas se admiten: solo se escriben los cuatro vértices.
+- Diferencia intencionada con el clásico: la animación escribe siempre 32 pasos. El clásico
+  redondea el tiempo y a veces escribe 33.
 
 ## Fuera de alcance
 

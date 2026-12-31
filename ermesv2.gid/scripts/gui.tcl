@@ -22,6 +22,10 @@ proc ::Ermes::Gui::End {} {
     }
     Ermes::Wizard::Close
     ReleaseToolbar "ERMES bar"
+    variable toolbar
+    if { [info exists toolbar] && $toolbar ne "" && [winfo exists $toolbar] } {
+        destroy $toolbar
+    }
     DeleteMenu
     GiDMenu::UpdateMenus
 }
@@ -85,8 +89,9 @@ proc ::Ermes::Gui::CreateToolbar { {type "DEFAULT INSIDELEFT"} } {
     set ::Ermes::Gui::bitmaps(0) $images
     set ::Ermes::Gui::commands(0) $commands
     set ::Ermes::Gui::helps(0) $helps
-    CreateOtherBitmaps Ermes [= "ERMES bar"] ::Ermes::Gui::bitmaps ::Ermes::Gui::commands ::Ermes::Gui::helps \
-        $::Ermes::problemtype_dir ::Ermes::Gui::CreateToolbar $type Pre
+    variable toolbar
+    set toolbar [CreateOtherBitmaps Ermes [= "ERMES bar"] ::Ermes::Gui::bitmaps ::Ermes::Gui::commands ::Ermes::Gui::helps \
+        $::Ermes::problemtype_dir ::Ermes::Gui::CreateToolbar $type Pre]
     AddNewToolbar "ERMES bar" PreErmesWindowGeom ::Ermes::Gui::CreateToolbar [= "ERMES bar"]
 }
 
